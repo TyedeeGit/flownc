@@ -64,7 +64,6 @@ pub enum Pattern {
 pub enum PassedBy {
     Share,
     Borrow,
-    Force
 }
 
 pub struct PassedExpression {
@@ -72,19 +71,19 @@ pub struct PassedExpression {
     pub passed_by: PassedBy
 }
 
-pub struct ProductTypeCons {
+pub struct TupleTypeCons {
     pub field_type_exprs: Vec<Binding>
 }
 
-pub struct CoProductTypeCons {
+pub struct ProcessTypeCons {
     pub thread_type_exprs: Vec<Binding>
 }
 
-pub struct CoSumTypeCons {
+pub struct ChoiceTypeCons {
     pub branch_type_exprs: Vec<Binding>
 }
 
-pub struct SumTypeCons {
+pub struct ChooserTypeCons {
     pub variant_type_exprs: Vec<Binding>
 }
 
@@ -100,37 +99,22 @@ pub struct PassedTypeCons {
 }
 
 pub enum TypeConsExpression {
-    ProductType(ProductTypeCons),
-    CoProductType(CoProductTypeCons),
-    CoSumType(CoSumTypeCons),
-    SumType(SumTypeCons),
+    ProductType(TupleTypeCons),
+    CoProductType(ProcessTypeCons),
+    CoSumType(ChoiceTypeCons),
+    SumType(ChooserTypeCons),
     FunctionType(FunctionTypeCons),
     PassedType(PassedTypeCons),
     Type(TypeKeyword)
 }
 
-pub struct ProductCons {
-    pub field_exprs: Vec<Box<Expression>>
+pub struct ConsPart {
+    pub expr: Box<Expression>,
+    pub name: Identifier,
 }
 
-pub struct CoProductCons {
-    pub thread_exprs: Vec<Box<Expression>>
-}
-
-pub struct CoSumCons {
-    pub branch_exprs: Vec<Box<Expression>>
-}
-
-pub struct SumCons {
-    pub variant: u64,
-    pub payload_expr: Box<Expression>
-}
-
-pub enum ConsExpression {
-    Product(ProductCons),
-    CoProduct(CoProductCons),
-    CoSum(CoSumCons),
-    Sum(SumCons)
+pub struct ConsExpression {
+    pub parts: Vec<ConsPart>
 }
 
 pub enum Expression {
@@ -143,5 +127,15 @@ pub enum Expression {
 }
 
 impl Identifier {
+    pub fn new(as_str: Box<str>) -> Option<Identifier> {
+        if Self::is_identifier(&as_str) {
+            Some(Self { as_str })
+        } else {
+            None
+        }
+    }
 
+    pub fn is_identifier(string: &str) -> bool {
+        todo!()
+    }
 }
